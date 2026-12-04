@@ -33,11 +33,11 @@ function recusarProposta() {
                 formProcessing.value = true
             },
             onSuccess: () => {
+                motivo.value = ''
                 closeModal();
             },
             onFinish: () => {
                 formProcessing.value = false
-                motivo.value = ''
             }
         })
 }
@@ -86,7 +86,7 @@ function recusarProposta() {
             <button @click="closeModal"
                 :disabled="formProcessing"
                 class="btn btn-soft">
-                Volta
+                Voltar
             </button>
 
             <button @click="recusarProposta"

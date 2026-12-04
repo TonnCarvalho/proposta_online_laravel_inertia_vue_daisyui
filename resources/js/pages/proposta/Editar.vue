@@ -122,7 +122,8 @@ const submit = () => {
     <AppLayout>
         <HeaderEditaParts :title="`${form.financeiro.num_proposta} - ${form.associado.nome}`"
             :propostaId="form.idProposta"
-            :numeroStatusProposta="numeroStatusProposta" />
+            :numeroStatusProposta="numeroStatusProposta"
+            :proposta="proposta" />
 
         <Alert v-if="props.flash"
             :message="props.flash.message"
