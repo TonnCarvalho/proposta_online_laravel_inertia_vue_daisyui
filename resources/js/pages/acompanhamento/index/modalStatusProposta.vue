@@ -30,7 +30,7 @@ function classeDaOpcao(status) {
     return 'border-base-300 hover:bg-base-200'
 }
 
-function salvarStatus() {
+function mudarStatus() {
     router.patch(
         route('proposta.status.update', propostaId.value),
         {
@@ -111,7 +111,7 @@ function salvarStatus() {
                 :disabled="formProcessing">
                 Cancelar
             </button>
-            <button @click.prevent="salvarStatus()"
+            <button @click.prevent="mudarStatus()"
                 :disabled="formProcessing"
                 class="btn btn-success w-1/3">
 

@@ -1,7 +1,7 @@
 <script setup>
 import AppLayout from '@/layout/AppLayout.vue';
-import PageHeader from '@/layout/parts/AppLayout/PageHeader.vue';
-import { maskMoney, maskPhone, maskTaxa } from '@/utils/masks.js';
+import HeaderEditaParts from './parts/edita/HeaderEditaParts.vue';
+import { maskMoney, maskPhone } from '@/utils/masks.js';
 import { formatDate } from '@/utils/dateTime.js';
 import { useForm } from '@inertiajs/vue3';
 import Card from '@/components/card/Card.vue';
@@ -15,7 +15,7 @@ import DocumentosForm from './parts/form/DocumentosForm.vue';
 import { FilePen } from '@lucide/vue';
 import Input from '@/components/form/Input.vue';
 import Alert from '@/components/Alert.vue';
-import DocumentosView from './editar/DocumentosView.vue';
+import DocumentosEditaPart from './parts/edita/DocumentosEditaPart.vue';
 import { ref } from 'vue';
 
 const props = defineProps({
@@ -33,6 +33,7 @@ const props = defineProps({
 })
 
 const proposta = props.proposta[0]
+const numeroStatusProposta = proposta['status_proposta']
 
 const imagemVersao = ref();
 
@@ -119,7 +120,9 @@ const submit = () => {
 </script>
 <template>
     <AppLayout>
-        <PageHeader :title="`${form.financeiro.num_proposta} - ${form.associado.nome}`" />
+        <HeaderEditaParts :title="`${form.financeiro.num_proposta} - ${form.associado.nome}`"
+            :propostaId="form.idProposta"
+            :numeroStatusProposta="numeroStatusProposta" />
 
         <Alert v-if="props.flash"
             :message="props.flash.message"
@@ -128,7 +131,7 @@ const submit = () => {
             soft
             class="bg-green-100 border-green-400 text-green-600" />
 
-        <DocumentosView v-if="props.documentos[0]"
+        <DocumentosEditaPart v-if="props.documentos[0]"
             :documentos="props.documentos"
             :imagemVersao="imagemVersao" />
 

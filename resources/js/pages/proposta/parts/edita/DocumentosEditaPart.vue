@@ -50,7 +50,7 @@ function openModal(item) {
 
                                 <img v-if="item.tipo === 'pdf'"
                                     class="w-full min-h-32 max-h-32 mx-auto object-contain"
-                                    src="../../../assets/images/proposta/pdf.png"
+                                    src="../../../../assets/images/proposta/pdf.png"
                                     :alt="item.titulo">
                             </button>
 
