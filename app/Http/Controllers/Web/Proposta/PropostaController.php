@@ -22,7 +22,7 @@ class PropostaController extends Controller
             'status',
         ]);
 
-        $propostas = $propostaService->listaPropostas($filtros);
+        $propostas = $propostaService->listaPropostas($request->user(), $filtros);
 
         $origens = $origemQuery->select(['cod_local', 'nome'])
             ->get();

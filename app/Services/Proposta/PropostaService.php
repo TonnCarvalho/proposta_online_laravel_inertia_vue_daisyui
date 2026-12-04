@@ -2,15 +2,19 @@
 
 namespace App\Services\Proposta;
 
+use App\Models\Usuario;
 use App\Queries\PropostaQuery;
 
 class PropostaService
 {
-    public function listaPropostas(array $filtros)
+    public function listaPropostas(Usuario $usuario, array $filtros)
     {
-        // TODO CRIAR REGRA DE NEGOCIO PARA MOSTRAR PROPOSTA PARA CORRETOR OU ADMIN
+        $query = app(PropostaQuery::class);
 
-        return app(PropostaQuery::class)
-            ->listaProposta($filtros);
+        if (!$usuario->isAdmin()) {
+            $query->propostaDoCorretor($usuario->cod_corretor);
+        }
+
+        return $query->listaProposta($filtros);
     }
 }

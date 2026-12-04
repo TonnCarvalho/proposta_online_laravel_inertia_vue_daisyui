@@ -54,6 +54,7 @@ class PropostaQuery
         return $this;
     }
 
+    //Lista as propostas em /propostas
     public function listaProposta(
         array $filtros
     ) {
@@ -82,6 +83,12 @@ class PropostaQuery
             ->appends($filtros);
     }
 
+    public function propostaDoCorretor(?string $codCorretor): self
+    {
+        $this->query->where('cod_corretor', $codCorretor);
+
+        return $this;
+    }
     private function filtroPesquisa(?string $pesquisa): self
     {
         $this->query->when(

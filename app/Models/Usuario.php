@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 #[Fillable([
-    'cod_coretor',
+    'cod_corretor',
     'nome',
     'email',
     'senha',
@@ -67,6 +67,11 @@ class Usuario extends Authenticatable
     public function refinanciamento(): HasMany
     {
         return $this->hasMany(Refinanciamento::class, 'id_usuario');
+    }
+
+    public function isAdmin(): bool
+    {
+        return (bool) $this->admin;
     }
 
     /**

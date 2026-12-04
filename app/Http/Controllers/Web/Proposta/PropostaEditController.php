@@ -38,14 +38,14 @@ class PropostaEditController extends Controller
             return $redirect;
         }
 
-        $proposta = $proposta::query()
+        $dadosProposta = $proposta::query()
             ->select('*')
             ->where('id_proposta', $proposta->id_proposta)
             ->with('associado')
             ->get();
 
-        $idAssociado = $proposta[0]['id_associado'];
-        $idProposta = $proposta[0]['id_proposta'];
+        $idAssociado = $dadosProposta[0]['id_associado'];
+        $idProposta = $dadosProposta[0]['id_proposta'];
 
         $this->propostaStatusService->atualizarStatusParaEmAnalise($idProposta);
 
@@ -102,7 +102,7 @@ class PropostaEditController extends Controller
 
         return Inertia::render('proposta/Editar', [
             'idAssociado' => $idAssociado,
-            'proposta' => $proposta,
+            'proposta' => $dadosProposta,
             'documentos' => $documentos,
             'origens' => $origens,
             'tipoProposta' => TipoProposta::option(),
