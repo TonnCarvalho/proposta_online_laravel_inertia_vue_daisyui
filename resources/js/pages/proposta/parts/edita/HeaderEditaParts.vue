@@ -1,7 +1,8 @@
 <template>
     <div class="flex items-center justify-between gap-2 ">
         <div>
-            <p class="text-primary text-2xl md:text-3xl font-semibold">
+            <p :class="corTitulo"
+            class="text-2xl md:text-2xl font-semibold">
                 {{ title }}
             </p>
             <p class="text-base">
@@ -9,7 +10,7 @@
             </p>
         </div>
 
-        <div v-if="isAdmin === 1"
+        <div v-if="isAdmin"
             class="dropdown dropdown-end dropdown-hover">
             <div tabindex="0"
                 role="button"
@@ -36,14 +37,14 @@
                     </button>
                 </li>
 
-                <li v-if="numeroStatusProposta == 0">
+                <li v-if="regrasOpcoes.reativar">
                     <a class="bg-green-100 text-green-600 hover:bg-green-300 hover:text-green-700">
                         <component :is="RotateCcw" />
                         Reativar
                     </a>
                 </li>
 
-                <li v-if="numeroStatusProposta != 0">
+                <li v-if="regrasOpcoes.recusar">
                     <button @click="modalRecusarProposta.showModal(props.proposta)"
                         class="bg-red-100 text-red-600 hover:bg-red-300 hover:text-red-700">
                         <component :is="FileX" />
@@ -54,9 +55,9 @@
         </div>
     </div>
     <div class="mb-5">
-        <statusProposta :status="numeroStatusProposta" />
+        <statusProposta :status="props.proposta['status_proposta']" />
     </div>
-    {{ props.proposta }}
+
     <ModalRecusarProposta ref="modalRecusarProposta" />
 
 </template>
@@ -72,27 +73,32 @@ const props = defineProps({
     title: String,
     subTitle: String,
     propostaId: Number,
-    numeroStatusProposta: Number,
     proposta: Object
 })
 
 const usuario = usePage().props.auth.user;
 
-const isAdmin = computed(() => usuario.admin)
+const isAdmin = computed(() => usuario.admin == 1)
 
 const modalRecusarProposta = ref(null);
 
+const corTitulo = computed(() => ({
+    'text-error': props.proposta['status_proposta'] == 0,
+    'text-primary': props.proposta['status_proposta'] != 0
+}))
+
 const regrasOpcoes = {
-    conferido: props.numeroStatusProposta > 1 && props.numeroStatusProposta < 5,
-    digitado: props.numeroStatusProposta == 7
+    conferido: props.proposta['status_proposta'] > 1 && props.proposta['status_proposta'] < 5,
+    digitado: props.proposta['status_proposta'] == 7,
+    recusar: props.proposta['status_proposta'] != 0,
+    reativar: props.proposta['status_proposta'] == 0,
 }
 
-
-function mudarStatusProposta(status) {
+const mudarStatusProposta = (numStatus) => {
     router.patch(
         route('proposta.status.update', props.propostaId),
         {
-            status: status
+            status: numStatus
         },
         {
             onSuccess: () => {
@@ -101,4 +107,5 @@ function mudarStatusProposta(status) {
         }
     )
 }
+
 </script>

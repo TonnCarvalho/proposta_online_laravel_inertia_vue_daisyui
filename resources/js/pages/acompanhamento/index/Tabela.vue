@@ -8,7 +8,7 @@ import { EllipsisVertical, FilePen, RefreshCcw, RotateCcw, Trash } from '@lucide
 import ModalStatusProposta from './ModalStatusProposta.vue';
 import ModalStatusAssinatura from './ModalStatusAssinatura.vue';
 import { ref } from 'vue';
-import ModalRecusarProposta from './ModalRecusarProposta.vue';
+import ModalRecusarProposta from '@/components/modal/ModalRecusarProposta.vue';
 import ModalReativarProposta from './ModalReativarProposta.vue';
 
 const props = defineProps({
@@ -151,8 +151,8 @@ const modalReativarProposta = ref(null)
     <ModalStatusProposta ref="modalStatusProposta" />
 
     <ModalStatusAssinatura ref="modalStatusAssinatura" />
-
-    <ModalRecusarProposta ref="modalRecusarProposta" />
+    
+    <ModalRecusarProposta ref="modalRecusarProposta"/>
 
     <ModalReativarProposta ref="modalReativarProposta" />
 

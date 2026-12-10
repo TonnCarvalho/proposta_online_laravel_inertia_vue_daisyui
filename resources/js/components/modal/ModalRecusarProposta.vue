@@ -2,7 +2,7 @@
 import Modal from '@/components/modal/Modal.vue';
 import { router } from '@inertiajs/vue3';
 import { FileText, Trash, User2 } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 const dialog = ref(null)
 const dadosProposta = ref(null)
@@ -20,9 +20,15 @@ function closeModal() {
     dialog.value.closeModal()
 }
 
+/**
+ * associado.nome é usado na proposta
+ * associado_nome é usado no acompanhamento.
+ */
+const nomeAssociado = computed(() => dadosProposta.value?.associado?.nome
+    ?? dadosProposta.value?.associado_nome)
 defineExpose({ showModal, closeModal })
 
-function recusarProposta() {
+const recusarProposta = () => {
     router.patch(
         route('proposta.status.recusar', propostaId.value), {
         motivo: motivo.value,
@@ -34,6 +40,7 @@ function recusarProposta() {
             },
             onSuccess: () => {
                 closeModal();
+                window.location.reload();
             },
             onFinish: () => {
                 formProcessing.value = false
@@ -59,7 +66,7 @@ function recusarProposta() {
                     <User2 />
                     Associado:
                     <span class="font-bold">
-                        {{ dadosProposta?.associado_nome }}
+                        {{ nomeAssociado }}
                     </span>
                 </div>
                 <div class="divider divider-error my-0"></div>
