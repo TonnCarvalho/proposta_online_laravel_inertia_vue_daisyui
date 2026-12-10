@@ -26,6 +26,7 @@ function closeModal() {
  */
 const nomeAssociado = computed(() => dadosProposta.value?.associado?.nome
     ?? dadosProposta.value?.associado_nome)
+    
 defineExpose({ showModal, closeModal })
 
 const recusarProposta = () => {

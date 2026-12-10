@@ -9,7 +9,7 @@ import ModalStatusProposta from './ModalStatusProposta.vue';
 import ModalStatusAssinatura from './ModalStatusAssinatura.vue';
 import { ref } from 'vue';
 import ModalRecusarProposta from '@/components/modal/ModalRecusarProposta.vue';
-import ModalReativarProposta from './ModalReativarProposta.vue';
+import ModalReativarProposta from '@/components/modal/ModalReativarProposta.vue';
 
 const props = defineProps({
     propostas: Object,

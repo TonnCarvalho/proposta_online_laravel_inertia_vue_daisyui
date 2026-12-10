@@ -1,7 +1,7 @@
 <script setup>
 import Modal from '@/components/modal/Modal.vue';
 import { FileText, Info, RotateCcw, User2 } from '@lucide/vue';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { router } from '@inertiajs/vue3';
 
 const dialog = ref(null)
@@ -18,6 +18,15 @@ function showModal(dados) {
 function closeModal() {
     dialog.value.closeModal()
 }
+
+/**
+ * associado.nome é usado na proposta
+ * associado_nome é usado no acompanhamento.
+ */
+const nomeAssociado = computed(() => dadosProposta.value?.associado?.nome
+    ?? dadosProposta.value?.associado_nome)
+
+
 defineExpose({ showModal, closeModal })
 
 function reativarProposta() {
@@ -29,13 +38,17 @@ function reativarProposta() {
             onStart: () => {
                 formProcessing.value = true
             },
-            onFinish: () => {
-                formProcessing.value = false
-                closeModal()
+            onSuccess: () => {
+                closeModal();
+                window.location.reload();
             },
             onError: (error) => {
                 console.log(error)
-            }
+            },
+            onFinish: () => {
+                formProcessing.value = false
+            },
+
         },
     )
 }
@@ -58,7 +71,7 @@ function reativarProposta() {
                         <User2 />
                         Associado:
                         <span class="font-bold">
-                            {{ dadosProposta?.associado_nome }}
+                            {{ nomeAssociado }}
                         </span>
                     </div>
                     <div class="divider divider-success my-0"></div>

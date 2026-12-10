@@ -38,10 +38,11 @@
                 </li>
 
                 <li v-if="regrasOpcoes.reativar">
-                    <a class="bg-green-100 text-green-600 hover:bg-green-300 hover:text-green-700">
+                    <button @click="modalReativarProposta.showModal(props.proposta)"
+                     class="bg-green-100 text-green-600 hover:bg-green-300 hover:text-green-700">
                         <component :is="RotateCcw" />
                         Reativar
-                    </a>
+                    </button>
                 </li>
 
                 <li v-if="regrasOpcoes.recusar">
@@ -58,6 +59,8 @@
         <statusProposta :status="props.proposta['status_proposta']" />
     </div>
 
+    <ModalReativarProposta ref="modalReativarProposta"/>
+
     <ModalRecusarProposta ref="modalRecusarProposta" />
 
 </template>
@@ -68,6 +71,7 @@ import { ref, computed } from 'vue';
 import { FileCheck, FilePenLine, FileX, FileCog, RotateCcw } from '@lucide/vue';
 import StatusProposta from '@/components/StatusProposta.vue';
 import ModalRecusarProposta from '@/components/modal/ModalRecusarProposta.vue';
+import ModalReativarProposta from '@/components/modal/ModalReativarProposta.vue';
 
 const props = defineProps({
     title: String,
@@ -81,6 +85,7 @@ const usuario = usePage().props.auth.user;
 const isAdmin = computed(() => usuario.admin == 1)
 
 const modalRecusarProposta = ref(null);
+const modalReativarProposta = ref(null);
 
 const corTitulo = computed(() => ({
     'text-error': props.proposta['status_proposta'] == 0,
