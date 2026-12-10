@@ -12,6 +12,7 @@ const props = defineProps({
     },
     name: String,
     readonly: Boolean,
+    disabled: Boolean,
     placeholder: String,
     icon: [String, Array],
     required: {
@@ -61,7 +62,8 @@ const handleInput = (event) => {
             @blur="$emit('blur', $event)"
             :maxlength="maxlength"
             class="input w-full text-base-content"
-            :class="{ 'border border-error': error }" />
+            :class="{ 'border border-error': error }"
+            :disabled="disabled" />
 
         <p class="label">{{ optional }}</p>
 

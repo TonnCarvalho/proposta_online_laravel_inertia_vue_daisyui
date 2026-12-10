@@ -10,6 +10,7 @@ const props = defineProps({
         type: Array,
         required: true
     },
+    disabledInput: Boolean,
     imagemVersao: String,
 })
 
@@ -60,7 +61,8 @@ function openModal(item) {
                                     <Download size="14" />
                                     Baixar
                                 </a>
-                                <a :href="item.deleta"
+                                <a v-if="!disabledInput"
+                                :href="item.deleta"
                                     class="btn btn-sm btn-outline btn-secondary w-full">
                                     <Trash size="14" />
                                     Apagar

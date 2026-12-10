@@ -5,6 +5,7 @@ import CardTitle from '@/components/card/CardTitle.vue';
 
 const props = defineProps({
     formDocumento: Object,
+    disabledInput: Boolean,
 })
 
 const inputDocument = [
@@ -91,7 +92,8 @@ const inputDocument = [
                         class="file-input w-full"
                         :id="item.name"
                         :name="item.name"
-                        accept=".jpg, .jpeg, .png, .gif, .pdf" />
+                        accept=".jpg, .jpeg, .png, .gif, .pdf"
+                        :disabled="disabledInput" />
 
                     <label class="label">
                         Tamanho máximo {{ item.maxSize }}

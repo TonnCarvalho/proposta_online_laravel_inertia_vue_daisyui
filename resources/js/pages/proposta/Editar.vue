@@ -16,7 +16,7 @@ import { FilePen } from '@lucide/vue';
 import Input from '@/components/form/Input.vue';
 import Alert from '@/components/Alert.vue';
 import DocumentosEditaPart from './parts/edita/DocumentosEditaPart.vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = defineProps({
     flash: Array,
@@ -33,9 +33,13 @@ const props = defineProps({
 })
 
 const proposta = props.proposta[0]
-const numeroStatusProposta = proposta['status_proposta']
 
 const imagemVersao = ref();
+
+const disabledInput = computed(() => {
+    if (proposta.status_proposta == 0) return true;
+
+})
 
 const form = useForm({
     idAssociado: props.idAssociado,
@@ -117,12 +121,12 @@ const submit = () => {
         },
     })
 }
+
 </script>
 <template>
     <AppLayout>
         <HeaderEditaParts :title="`${form.financeiro.num_proposta} - ${form.associado.nome}`"
             :propostaId="form.idProposta"
-            :numeroStatusProposta="numeroStatusProposta"
             :proposta="proposta" />
 
         <Alert v-if="props.flash"
@@ -132,9 +136,16 @@ const submit = () => {
             soft
             class="bg-green-100 border-green-400 text-green-600" />
 
+        <Alert v-if="proposta?.status_proposta == 0"
+            message="Proposta recusada"
+            :subMessage="proposta?.recusado_motivo"
+            soft
+            class="bg-red-100 border-red-400 text-red-600" />
+
         <DocumentosEditaPart v-if="props.documentos[0]"
             :documentos="props.documentos"
-            :imagemVersao="imagemVersao" />
+            :imagemVersao="imagemVersao"
+            :disabledInput="disabledInput" />
 
         <form @submit.prevent="submit">
 
@@ -149,7 +160,8 @@ const submit = () => {
                 class="hidden" />
 
             <div class="grid grid-cols-1">
-                <DocumentosForm :formDocumento="form.documento" />
+                <DocumentosForm :formDocumento="form.documento"
+                    :disabledInput="disabledInput" />
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
@@ -158,29 +170,34 @@ const submit = () => {
                     :sexoAssociado="sexoAssociado"
                     :estadoCivilAssociado="estadoCivilAssociado"
                     :ocupacaoAssociado="ocupacaoAssociado"
-                    :errors="form.errors" />
+                    :errors="form.errors"
+                    :disabledInput="disabledInput" />
 
                 <FinanceiroForm :formFinanceiro="form.financeiro"
                     :tipoProposta="tipoProposta"
                     :fontePagamento="fontePagamento"
-                    :errors="form.errors" />
+                    :errors="form.errors"
+                    :disabledInput="disabledInput" />
 
                 <EnderecoForm :formEndereco="form.endereco"
-                    :errors="form.errors" />
+                    :errors="form.errors"
+                    :disabledInput="disabledInput" />
 
                 <BancoContraChequeForm :formBancoContraque="form.bancoContraCheque"
-                    :errors="form.errors" />
+                    :errors="form.errors"
+                    :disabledInput="disabledInput" />
 
                 <BancoRecimentoForm :formBancoRecebimento="form.bancoRecebimento"
                     :tipoContaAssociado="tipoContaAssociado"
-                    :errors="form.errors" />
+                    :errors="form.errors"
+                    :disabledInput="disabledInput" />
             </div>
 
             <Card class="mt-3 sticky bottom-0">
                 <CardBody>
                     <div class="flex gap-3">
 
-                        <button :disabled="form.processing"
+                        <button :disabled="form.processing || disabledInput"
                             type="submit"
                             class="btn btn-primary btn-wide">
                             <FilePen v-if="!form.processing"

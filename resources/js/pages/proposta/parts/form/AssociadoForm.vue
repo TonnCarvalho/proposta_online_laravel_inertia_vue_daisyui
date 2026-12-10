@@ -13,6 +13,7 @@ const props = defineProps({
     sexoAssociado: Array,
     estadoCivilAssociado: Array,
     ocupacaoAssociado: Array,
+    disabledInput:Boolean,
     errors: {
         type: Object,
         default: () => ({}),
@@ -83,6 +84,7 @@ watch(
                     v-model="formAssociado.nome"
                     :maxlength="100"
                     :error="errors['associado.nome']"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="CPF"
@@ -90,6 +92,7 @@ watch(
                     :mask="maskCpf"
                     :maxlength="14"
                     :error="errors['associado.cpf']"
+                    :disabled="disabledInput"
                     required />
 
                 <Select label="Praça"
@@ -99,6 +102,7 @@ watch(
                     :items="props.origens"
                     :valueKey="item => item.cod_local"
                     :labelKey="item => item.nome"
+                    :disabled="disabledInput"
                     required />
 
                 <Select label="Órgão"
@@ -108,19 +112,21 @@ watch(
                     :items="orgaos"
                     :valueKey="item => item.cod_orgao"
                     :labelKey="item => `${item.cod_orgao} - ${item.nome}`"
-                    :disabled="!props.formAssociado.cod_local || carregandoOrgaos"
+                    :disabled="!props.formAssociado.cod_local || carregandoOrgaos || disabledInput"
                     required />
 
                 <Input label="RG"
                     v-model="formAssociado.rg"
                     :maxlength="14"
                     :error="errors['associado.rg']"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Órgão expedidor"
                     v-model="formAssociado.orgao_exp"
                     :maxlength="10"
                     :error="errors['associado.orgao_exp']"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Email"
@@ -129,6 +135,7 @@ watch(
                     optional="Envio de assinatura por Email"
                     :maxlength="50"
                     :error="errors['associado.email']"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Data de nascimento"
@@ -136,12 +143,14 @@ watch(
                     :mask="maskDate"
                     :maxlength="10"
                     :error="errors['associado.data_nasc']"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Naturalidade"
                     v-model="formAssociado.nat"
                     :maxlength="50"
                     :error="errors['associado.nat']"
+                    :disabled="disabledInput"
                     required />
 
                 <Select label="Sexo"
@@ -151,6 +160,7 @@ watch(
                     :valueKey="item => item.value"
                     :labelKey="item => item.label"
                     placeholder="Selecione"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Celular contato (WhatsApp)"
@@ -159,16 +169,19 @@ watch(
                     :maxlength="15"
                     :error="errors['associado.cel']"
                     optional="Envio de assinatura por WhatsApp"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Nome do pai"
                     v-model="formAssociado.nome_pai"
-                    :maxlength="100" />
+                    :maxlength="100"
+                    :disabled="disabledInput" />
 
                 <Input label="Nome da mãe"
                     v-model="formAssociado.nome_mae"
                     :maxlength="100"
                     :error="errors['associado.nome_mae']"
+                    :disabled="disabledInput"
                     required />
 
                 <Select label="Estado civil"
@@ -178,24 +191,28 @@ watch(
                     :items="estadoCivilAssociado"
                     :valueKey="item => item.value"
                     :labelKey="item => item.label"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Matrícula"
                     v-model="formAssociado.mat"
                     :maxlength="50"
                     :error="errors['associado.mat']"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Setor"
                     v-model="formAssociado.setor"
                     :maxlength="50"
                     :error="errors['associado.setor']"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Cargo"
                     v-model="formAssociado.cargo"
                     :maxlength="50"
                     :error="errors['associado.cargo']"
+                    :disabled="disabledInput"
                     required />
 
                 <Select label="Ocupação"
@@ -205,6 +222,7 @@ watch(
                     :items="ocupacaoAssociado"
                     :valueKey="item => item.value"
                     :labelKey="item => item.label"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Data de admissão"
@@ -212,6 +230,7 @@ watch(
                     :mask="maskDate"
                     :maxlength="10"
                     :error="errors['associado.data_admissao']"
+                    :disabled="disabledInput"
                     required />
             </div>
         </CardBody>

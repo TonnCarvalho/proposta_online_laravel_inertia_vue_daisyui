@@ -6,6 +6,7 @@ import Input from '@/components/form/Input.vue';
 
 const props = defineProps({
     formBancoContraque: Object,
+    disabledInput: Boolean,
     errors: {
         type: Object,
         default: () => ({}),
@@ -25,17 +26,20 @@ const props = defineProps({
                     v-model="formBancoContraque.banco"
                     :error="errors['bancoContraCheque.banco']"
                     :maxlength="10"
+                    :disabled="disabledInput"
                     required />
                 <Input label="Agência"
                     v-model="formBancoContraque.agencia"
                     :error="errors['bancoContraCheque.agencia']"
                     :maxlength="10"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Conta"
                     v-model="formBancoContraque.conta"
                     :error="errors['bancoContraCheque.conta']"
                     :maxlength="25"
+                    :disabled="disabledInput"
                     required />
             </div>
         </CardBody>

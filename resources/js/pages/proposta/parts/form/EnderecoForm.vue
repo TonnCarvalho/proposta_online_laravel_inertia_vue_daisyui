@@ -7,6 +7,7 @@ import { ref } from 'vue';
 
 const props = defineProps({
     formEndereco: Object,
+    disabledInput: Boolean,
     errors: {
         type: Object,
         default: () => ({}),
@@ -74,30 +75,35 @@ const buscarCep = async () => {
                     :error="errors['endereco.cep']"
                     @blur="buscarCep"
                     :maxlength="10"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Estado"
                     v-model="formEndereco.uf"
                     :error="errors['endereco.uf']"
                     :maxlength="2"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Municípios"
                     v-model="formEndereco.municipio"
                     :error="errors['endereco.municipio']"
                     :maxlength="50"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Bairro"
                     v-model="formEndereco.bairro"
                     :error="errors['endereco.bairro']"
                     :maxlength="50"
+                    :disabled="disabledInput"
                     required />
 
                 <Input label="Endereço"
                     v-model="formEndereco.endereco"
                     :error="errors['endereco.endereco']"
                     :maxlength="100"
+                    :disabled="disabledInput"
                     required />
 
             </div>
