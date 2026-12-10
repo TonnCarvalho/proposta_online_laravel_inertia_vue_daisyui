@@ -88,15 +88,15 @@ const modalRecusarProposta = ref(null);
 const modalReativarProposta = ref(null);
 
 const corTitulo = computed(() => ({
-    'text-error': props.proposta['status_proposta'] == 0,
+    'text-error': props.proposta['status_proposta'] === 0,
     'text-primary': props.proposta['status_proposta'] != 0
 }))
 
 const regrasOpcoes = {
     conferido: props.proposta['status_proposta'] > 1 && props.proposta['status_proposta'] < 5,
-    digitado: props.proposta['status_proposta'] == 7,
-    recusar: props.proposta['status_proposta'] != 0,
-    reativar: props.proposta['status_proposta'] == 0,
+    digitado: props.proposta['status_proposta'] === 7,
+    recusar: props.proposta['status_proposta'] != 0 && props.proposta['status_proposta'] < 9,
+    reativar: props.proposta['status_proposta'] === 0,
 }
 
 const mudarStatusProposta = (numStatus) => {

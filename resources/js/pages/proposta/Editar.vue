@@ -38,9 +38,14 @@ const proposta = props.proposta[0]
 const imagemVersao = ref();
 
 const disabledInput = computed(() => {
+    //desabilita se for recusado
     if (proposta.status_proposta === 0) return true;
 
+    //desabilita para o corretor se ja for 'conferida'
     if(proposta.status_proposta >= 5 && usuario.nivel === 10) return true;
+
+    //desabilita se for paga
+    if(proposta.status_proposta === 10) return true;
 
     return false;
 })
