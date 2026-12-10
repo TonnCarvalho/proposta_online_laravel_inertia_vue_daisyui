@@ -3,7 +3,7 @@ import AppLayout from '@/layout/AppLayout.vue';
 import HeaderEditaParts from './parts/edita/HeaderEditaParts.vue';
 import { maskMoney, maskPhone } from '@/utils/masks.js';
 import { formatDate } from '@/utils/dateTime.js';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, usePage } from '@inertiajs/vue3';
 import Card from '@/components/card/Card.vue';
 import CardBody from '@/components/card/CardBody.vue';
 import AssociadoForm from './parts/form/AssociadoForm.vue';
@@ -31,14 +31,18 @@ const props = defineProps({
     tipoContaAssociado: Array,
     fontePagamento: Array,
 })
+const usuario = usePage().props.auth.user;
 
 const proposta = props.proposta[0]
 
 const imagemVersao = ref();
 
 const disabledInput = computed(() => {
-    if (proposta.status_proposta == 0) return true;
+    if (proposta.status_proposta === 0) return true;
 
+    if(proposta.status_proposta >= 5 && usuario.nivel === 10) return true;
+
+    return false;
 })
 
 const form = useForm({
