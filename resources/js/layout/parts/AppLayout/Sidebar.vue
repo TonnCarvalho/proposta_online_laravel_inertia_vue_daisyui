@@ -4,14 +4,16 @@ import {
   FileText,
   FilePlusCorner,
   HatGlasses,
-  Circle,
+  CircleChevronLeft,
+  PackageSearch,
 } from '@lucide/vue';
 
 const icons = {
   FileText,
   FilePlusCorner,
   HatGlasses,
-  Circle,
+  CircleChevronLeft,
+  PackageSearch,
 }
 const menuitems = [
   {
@@ -39,7 +41,7 @@ const menuitems = [
   },
   {
     label: 'ClickSign',
-    icon: 'Circle',
+    icon: 'CircleChevronLeft',
     subMenu: true,
     subMenuItem: [
       {
@@ -56,6 +58,13 @@ const menuitems = [
     route: null,
     component: ['clicksign']
   },
+  {
+    label: 'Estoque',
+    icon: 'PackageSearch',
+    subMenu: false,
+    route: route('estoque.index'),
+    component: ['estoque/Index']
+  }
 ]
 
 </script>
