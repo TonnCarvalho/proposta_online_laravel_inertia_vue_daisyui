@@ -21,8 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/proposta');
-    })
-    ->withMiddleware(function (Middleware $middleware) {
+
         $middleware->alias([
             'webhook.hmac' => ValidarWebhookHmac::class,
         ]);

@@ -1,10 +1,12 @@
 <script setup>
 import Input from '@/components/form/Input.vue';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, usePage } from '@inertiajs/vue3';
 
 const props = defineProps({
     errors: Object,
 })
+const errors = usePage().props.errors;
+
 const form = useForm({
     cod_corretor: '',
     password: '',
@@ -38,7 +40,7 @@ const submit = () => {
                             placeholder="1000"
                             v-model="form.cod_corretor"
                             :icon="['far', 'user']"
-                            :error="$page.props.errors.cod_corretor" />
+                            :error="errors.cod_corretor" />
 
                         <Input label="Senha"
                             name="password"
