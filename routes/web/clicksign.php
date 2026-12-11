@@ -3,6 +3,7 @@
 use App\Http\Controllers\Web\ClickSign\ClickSignEnviadasController;
 use App\Http\Controllers\Web\ClickSign\ClickSignEnviarController;
 use App\Http\Controllers\Web\ClickSign\ClickSignIndexController;
+use App\Http\Controllers\Webhook\ClickSignWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')
@@ -21,3 +22,7 @@ Route::middleware('auth')
         Route::get('/enviadas', [ClickSignEnviadasController::class, 'enviadas'])
             ->name('clicksign.enviadas');
     });
+
+Route::post('webhooks/clicksign', ClickSignWebhookController::class)
+    ->middleware('webhook.hmac:clicksign')
+    ->name('webhooks.clicksign');
