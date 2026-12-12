@@ -1,31 +1,33 @@
 <template>
     <div>
-        <div class="grid grid-cols-2 items-center border-b border-base-content/20">
-            <div>
-                <span class="card-title">
-                    Atualizado em: 11/12/2026
-                </span>
-                <span class="badge badge-soft badge-success">
-                    Atualizado
-                </span>
+        <div class="grid grid-cols-2 items-center border-b border-base-content/20 pb-5 mb-5">
 
-                <span class="badge badge-soft badge-error">
-                    Desatualizado
-                </span>
-            </div>
-
-            <fieldset class="fieldset">
-                <legend class="fieldset-legend">Settings</legend>
+            <div class="flex flex-col">
+                <legend class="label">
+                    Pesquisa
+                    <span class="text-error">*</span>
+                </legend>
                 <div class="join">
                     <input type="text"
-                        class="input join-item"
-                        placeholder="Product name" />
+                        class="input join-item w-2xs"
+                        placeholder="Nº da proposta ou CCB" />
 
                     <button class="btn btn-primary join-item">
                         <component :is="Search" />
                     </button>
                 </div>
-            </fieldset>
+            </div>
+
+            <div class="ms-auto">
+                <div class="badge badge-ghost mr-2">
+                    Estoque de: 11/12/2026
+                </div>
+
+                <div class="badge badge-soft badge-success">
+                    Atualizado
+                </div>
+            </div>
+
         </div>
     </div>
 </template>

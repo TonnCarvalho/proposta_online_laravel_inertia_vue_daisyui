@@ -6,6 +6,7 @@
             <CardBody>
                 <InfomacaoEstoque />
                 <DetalheAssociado />
+                <Tabela />
             </CardBody>
         </Card>
 
@@ -19,7 +20,5 @@ import AppLayout from '@/layout/AppLayout.vue';
 import PageHeader from '@/layout/parts/AppLayout/PageHeader.vue';
 import DetalheAssociado from './parts/index/DetalheAssociado.vue';
 import InfomacaoEstoque from './parts/index/InfomacaoEstoque.vue';
-import CardHead from '@/components/card/CardHead.vue';
-
-
+import Tabela from './parts/index/Tabela.vue';
 </script>
