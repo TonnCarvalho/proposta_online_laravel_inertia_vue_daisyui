@@ -5,7 +5,7 @@ import {
   FilePlusCorner,
   HatGlasses,
   CircleChevronLeft,
-  PackageSearch,
+  Boxes,
 } from '@lucide/vue';
 
 const icons = {
@@ -13,7 +13,7 @@ const icons = {
   FilePlusCorner,
   HatGlasses,
   CircleChevronLeft,
-  PackageSearch,
+  Boxes,
 }
 const menuitems = [
   {
@@ -60,7 +60,7 @@ const menuitems = [
   },
   {
     label: 'Estoque',
-    icon: 'PackageSearch',
+    icon: 'Boxes',
     subMenu: false,
     route: route('estoque.index'),
     component: ['estoque/Index']
