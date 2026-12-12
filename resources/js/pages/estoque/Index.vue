@@ -1,7 +1,7 @@
 <template>
     <AppLayout>
         <PageHeader title="Estoque"
-            subTitle="Realize a consulta do saldo devedor" />
+            subTitle="Consulte o saldo devedor" />
         <Card>
             <CardBody>
                 <InfomacaoEstoque />

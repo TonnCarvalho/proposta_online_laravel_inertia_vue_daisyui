@@ -6,12 +6,12 @@ const itens = 10
 </script>
 
 <template>
-    <div class="flex items-center justify-between mt-5">
+    <div class="flex flex-col  mt-5">
         <div class="text-xl font-semibold">
             Histórico de parcelas
         </div>
 
-        <div>
+        <div class="mt-3">
             <button class="btn btn-sm btn-soft btn-primary mr-3">
                 Salvar histórico
             </button>
@@ -48,7 +48,7 @@ const itens = 10
                     </label>
                 </td>
                 <td>
-                   {{ item }}/10
+                    {{ item }}/10
                 </td>
 
                 <td>

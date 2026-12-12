@@ -3,7 +3,7 @@
         Detalhe do associado
     </div>
 
-    <div class="grid grid-cols-3 gap-3">
+    <div class="grid md:grid-cols-3 gap-3">
         <Input label="Associado"
             disabled />
         <Input label="CPF"
@@ -12,8 +12,8 @@
             disabled />
     </div>
 
-    <div class="flex">
-        <div class="card card-border border-base-300 rounded-tr-none rounded-br-none w-1/5">
+    <div class="grid md:grid-cols-4">
+        <div class="card card-border border-base-300 md:rounded-tr-none md:rounded-br-none">
             <div class="card-body gap-0">
                 <div class="font-medium text-gray-500">
                     Valor presente
@@ -27,7 +27,7 @@
             </div>
         </div>
 
-        <div class="card card-border border-base-300 rounded-tl-none rounded-bl-none w-1/5">
+        <div class="card card-border border-base-300 md:rounded-tl-none md:rounded-bl-none">
             <div class="card-body gap-0">
                 <div class="font-medium text-gray-500">
                     Valor para refinanciamento

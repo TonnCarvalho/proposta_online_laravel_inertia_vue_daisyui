@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="grid grid-cols-2 items-center border-b border-base-content/20 pb-5 mb-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 items-center border-b border-base-content/20 pb-5 mb-5">
 
             <div class="flex flex-col">
                 <legend class="label">
@@ -18,7 +18,7 @@
                 </div>
             </div>
 
-            <div class="ms-auto">
+            <div class="md:ms-auto mt-3">
                 <div class="badge badge-ghost mr-2">
                     Estoque de: 11/12/2026
                 </div>
