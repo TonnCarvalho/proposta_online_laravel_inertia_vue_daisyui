@@ -1,15 +1,27 @@
+<script setup>
+import Input from '@/components/form/Input.vue';
+import { maskMoney } from '@/utils/masks';
+
+const props = defineProps({
+    associado: { type: Object, default: null },
+    totalValorPresente: {
+        type: Number,
+    },
+})
+</script>
+
 <template>
     <div class="text-xl font-semibold mb-3">
         Detalhe do associado
     </div>
 
-    <div class="grid md:grid-cols-3 gap-3">
+    <div class="grid md:grid-cols-2 gap-3 mb-3">
         <Input label="Associado"
-            disabled />
+            v-model="associado.nome"
+            readonly />
         <Input label="CPF"
-            disabled />
-        <Input label="Número da proposta"
-            disabled />
+            v-model="associado.cpf"
+            readonly />
     </div>
 
     <div class="grid md:grid-cols-4">
@@ -19,7 +31,7 @@
                     Valor presente
                 </div>
                 <div class="font-extrabold text-2xl text-base-content">
-                    R$: 1708,20
+                    R$: {{ maskMoney(123.12) }}
                 </div>
                 <div class="font-medium text-gray-500">
                     4 parcelas em aberto
@@ -33,7 +45,7 @@
                     Valor para refinanciamento
                 </div>
                 <div class="font-extrabold text-2xl text-primary">
-                    R$: 1708,20
+                    R$: {{ totalValorPresente }}
                 </div>
                 <div class="font-medium text-gray-500">
                     4 parcelas em selecionadas
@@ -42,8 +54,3 @@
         </div>
     </div>
 </template>
-
-<script setup>
-import Input from '@/components/form/Input.vue';
-
-</script>

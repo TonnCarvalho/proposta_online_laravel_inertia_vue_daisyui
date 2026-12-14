@@ -1,8 +1,18 @@
 <script setup lang="ts">
 import Table from '@/components/table/Table.vue';
+import { maskDate, maskMoney } from '@/utils/masks';
+const props = defineProps({
+    registroSeuNumero: {
+        type: Array,
+        default: () => []
+    },
+    totalRegistros: {
+        type: Number,
+        default: 0
+    },
+})
 
-const itens = 10
-
+const inicioParcela = 1;
 </script>
 
 <template>
@@ -40,7 +50,7 @@ const itens = 10
         </template>
 
         <template #tbody>
-            <tr v-for="item in itens">
+            <tr v-for="registro in registroSeuNumero">
                 <td>
                     <label>
                         <input type="checkbox"
@@ -48,24 +58,27 @@ const itens = 10
                     </label>
                 </td>
                 <td>
-                    {{ item }}/10
+                   {{ `${inicioParcela++}/${totalRegistros}` }}
                 </td>
 
                 <td>
-                    R$ 450,00
+                    R$ {{ maskMoney(registro.valor_presente) }}
                 </td>
 
                 <td>
-                    R$ 443,70
+                    R$ {{ maskMoney(registro.valor_presente) }}
                 </td>
 
                 <td>
-                    10/01/2027
+                    {{ maskDate(registro.data_vencimento) }}
                 </td>
 
                 <td>
-                    <div class="badge badge-outline badge-warning">
-                        Em aberto
+                    <div class="badge badge-outline"
+                        :class="{
+                            'badge-success': 'A vencer', 'badge-error': 'VENCIDO'
+                        }">
+                        {{ registro.situacao }}
                     </div>
 
                 </td>
