@@ -1,6 +1,11 @@
 <script setup>
+import { formatDate } from '@/utils/dateTime';
 import { Search } from '@lucide/vue';
 import { ref } from 'vue';
+
+const props = defineProps({
+    dataUploadEstoque: String
+})
 
 const emit = defineEmits(['buscar'])
 
@@ -10,6 +15,14 @@ const buscar = () => {
     const valor = seuNumero.value.trim();
     if (valor) emit('buscar', valor);
 }
+
+const estoqueAtualizado = computed(() => {
+    if (!props.dataUploadEstoque) return false
+
+    const dataUpload = new Date(props.dataUploadEstoque.replace(' ', 'T'))
+
+    return dataUpload.toDateString() === new Date().toDateString()
+})
 
 </script>
 
@@ -37,7 +50,7 @@ const buscar = () => {
 
             <div class="md:ms-auto mt-3">
                 <div class="badge badge-ghost mr-2">
-                    Estoque de: 11/12/2026
+                    Estoque de: {{ formatDate(dataUploadEstoque) }}
                 </div>
 
                 <div class="badge badge-soft badge-success">

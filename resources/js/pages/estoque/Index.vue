@@ -9,6 +9,10 @@ import Tabela from './parts/index/Tabela.vue';
 import { useBuscarSeuNumero } from '@/composable/estoque/useBuscarSeuNumero.js';
 import { computed } from 'vue';
 
+const props = defineProps({
+    dataUploadEstoque: String,
+})
+
 const { registros, buscar } = useBuscarSeuNumero();
 
 const associado = computed(() => {
@@ -38,7 +42,7 @@ const totalValorPresente = computed(() => {
             subTitle="Consulte o saldo devedor" />
         <Card>
             <CardBody>
-                <InfomacaoEstoque @buscar="buscar" />
+                <InfomacaoEstoque @buscar="buscar" :dataUploadEstoque="dataUploadEstoque" />
                 <div v-if="associado != ''">
                     <DetalheAssociado :associado="associado"
                         :totalValorPresente="totalValorPresente" />
