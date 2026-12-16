@@ -1,7 +1,7 @@
 <script setup>
 import { formatDate } from '@/utils/dateTime';
 import { Search } from '@lucide/vue';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
 const props = defineProps({
     dataUploadEstoque: String
@@ -53,8 +53,9 @@ const estoqueAtualizado = computed(() => {
                     Estoque de: {{ formatDate(dataUploadEstoque) }}
                 </div>
 
-                <div class="badge badge-soft badge-success">
-                    Atualizado
+                <div :class="estoqueAtualizado ? 'badge-success' : 'badge-error'"
+                    class="badge badge-soft">
+                    {{ estoqueAtualizado ? 'Atualizado' : 'Desatualizado' }}
                 </div>
             </div>
 
