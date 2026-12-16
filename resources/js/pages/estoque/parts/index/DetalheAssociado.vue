@@ -4,10 +4,12 @@ import { maskMoney } from '@/utils/masks';
 
 const props = defineProps({
     associado: { type: Object, default: null },
-    totalValorPresente: {
-        type: Number,
-    },
+    totalValorPresente: Number,
+    totalValorRefinanciamento: Number,
+    totalRegistros: { type: Number, default: 0 },
+    totalSelecionados: { type: Number, default: 0 },
 })
+
 </script>
 
 <template>
@@ -31,10 +33,10 @@ const props = defineProps({
                     Valor presente
                 </div>
                 <div class="font-extrabold text-2xl text-base-content">
-                    R$: {{ maskMoney(123.12) }}
+                    R$: {{ maskMoney(totalValorPresente) }}
                 </div>
                 <div class="font-medium text-gray-500">
-                    4 parcelas em aberto
+                    {{ totalRegistros }} parcelas em aberto
                 </div>
             </div>
         </div>
@@ -45,10 +47,10 @@ const props = defineProps({
                     Valor para refinanciamento
                 </div>
                 <div class="font-extrabold text-2xl text-primary">
-                    R$: {{ totalValorPresente }}
+                    R$: {{ maskMoney(totalValorRefinanciamento) }}
                 </div>
                 <div class="font-medium text-gray-500">
-                    4 parcelas em selecionadas
+                    {{ totalSelecionados }} parcelas selecionadas
                 </div>
             </div>
         </div>

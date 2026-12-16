@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import Table from '@/components/table/Table.vue';
-import { maskDate, maskMoney } from '@/utils/masks';
+import { formatDate } from '@/utils/dateTime';
+import { maskMoney } from '@/utils/masks';
+import { computed } from 'vue';
+
 const props = defineProps({
     registroSeuNumero: {
         type: Array,
@@ -12,7 +15,24 @@ const props = defineProps({
     },
 })
 
-const inicioParcela = 1;
+const selecionados = defineModel<number[]>('selecionados', { default: () => [] })
+
+const todosSelecionados = computed(
+    () => props.registroSeuNumero.length > 0
+        && selecionados.value.length === props.registroSeuNumero.length,
+)
+
+const algunsSelecionados = computed(
+    () => selecionados.value.length > 0 && !todosSelecionados.value,
+)
+
+function alternarTodos(event: Event) {
+    const marcado = (event.target as HTMLInputElement).checked
+
+    selecionados.value = marcado
+        ? props.registroSeuNumero.map((_, indice) => indice)
+        : []
+}
 </script>
 
 <template>
@@ -21,7 +41,7 @@ const inicioParcela = 1;
             Histórico de parcelas
         </div>
 
-        <div class="mt-3">
+        <div class="my-3">
             <button class="btn btn-sm btn-soft btn-primary mr-3">
                 Salvar histórico
             </button>
@@ -37,12 +57,13 @@ const inicioParcela = 1;
                 <th>
                     <label>
                         <input type="checkbox"
-                            checked
-                            class="checkbox checkbox-sm checkbox-primary" />
+                            class="checkbox checkbox-sm checkbox-primary"
+                            :checked="todosSelecionados"
+                            :indeterminate="algunsSelecionados"
+                            @change="alternarTodos" />
                     </label>
                 </th>
                 <th>Parcela</th>
-                <th>Valor nominal</th>
                 <th>Valor presente</th>
                 <th>Data vencimento</th>
                 <th>Situação</th>
@@ -50,15 +71,18 @@ const inicioParcela = 1;
         </template>
 
         <template #tbody>
-            <tr v-for="registro in registroSeuNumero">
+            <tr v-for="(registro, indice) in registroSeuNumero"
+                :key="indice">
                 <td>
                     <label>
                         <input type="checkbox"
-                            class="checkbox checkbox-sm checkbox-primary" />
+                            class="checkbox checkbox-sm checkbox-primary"
+                            :value="indice"
+                            v-model="selecionados" />
                     </label>
                 </td>
                 <td>
-                   {{ `${inicioParcela++}/${totalRegistros}` }}
+                    {{ `${indice + 1}/${totalRegistros}` }}
                 </td>
 
                 <td>
@@ -66,15 +90,11 @@ const inicioParcela = 1;
                 </td>
 
                 <td>
-                    R$ {{ maskMoney(registro.valor_presente) }}
+                    {{ formatDate(registro.data_vencimento) }}
                 </td>
 
                 <td>
-                    {{ maskDate(registro.data_vencimento) }}
-                </td>
-
-                <td>
-                    <div class="badge badge-outline"
+                    <div class="badge badge-outline badge-sm"
                         :class="{
                             'badge-success': 'A vencer', 'badge-error': 'VENCIDO'
                         }">

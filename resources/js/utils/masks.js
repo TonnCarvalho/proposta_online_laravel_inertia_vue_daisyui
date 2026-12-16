@@ -30,15 +30,26 @@ export function maskPhone(value) {
 }
 
 export function maskMoney(value) {
-    value = value.replace(/\D/g, '')
-
-    if (!value) {
-        return '';
+    if (value === null || value === undefined || value === '') {
+        return ''
     }
 
-    value = Number(value) / 100;
+    // Número vindo da API: formata direto
+    if (typeof value === 'number') {
+        return value.toLocaleString('pt-BR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        })
+    }
 
-    return value.toLocaleString('pt-BR', {
+    // String digitada em input: mantém só os dígitos e divide por 100
+    const digits = String(value).replace(/\D/g, '')
+
+    if (!digits) {
+        return ''
+    }
+
+    return (Number(digits) / 100).toLocaleString('pt-BR', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
     })

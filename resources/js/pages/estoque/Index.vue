@@ -7,13 +7,25 @@ import DetalheAssociado from './parts/index/DetalheAssociado.vue';
 import InfomacaoEstoque from './parts/index/InfomacaoEstoque.vue';
 import Tabela from './parts/index/Tabela.vue';
 import { useBuscarSeuNumero } from '@/composable/estoque/useBuscarSeuNumero.js';
-import { computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 
 const props = defineProps({
     dataUploadEstoque: String,
 })
 
 const { registros, buscar } = useBuscarSeuNumero();
+
+// índices das linhas marcadas
+const selecionados = ref([])
+
+// a cada nova consulta, começa com tudo selecionado
+watch(
+    registros,
+    (novos) => {
+        selecionados.value = novos.map((_, indice) => indice)
+    },
+    { immediate: true },
+)
 
 const associado = computed(() => {
     const registro = registros.value[0];
@@ -25,15 +37,19 @@ const associado = computed(() => {
 
 const totalRegistros = computed(() => registros.value.length);
 
-const totalValorPresente = computed(() => {
-    const centavos = registros.value.reduce(
-        (soma, registro) => soma + Math.round(Number(registro.valor_presente) * 100),
+const somarEmCentavos = (lista) =>
+    lista.reduce(
+        (soma, registro) => soma + Math.round(Number(registro?.valor_presente ?? 0) * 100),
         0,
-    )
+    ) / 100
 
-    return centavos / 100
-})
+const totalValorPresente = computed(() => somarEmCentavos(registros.value))
 
+const totalValorRefinanciamento = computed(() =>
+    somarEmCentavos(selecionados.value.map((indice) => registros.value[indice]))
+)
+
+const totalSelecionados = computed(() => selecionados.value.length)
 </script>
 
 <template>
@@ -42,12 +58,22 @@ const totalValorPresente = computed(() => {
             subTitle="Consulte o saldo devedor" />
         <Card>
             <CardBody>
-                <InfomacaoEstoque @buscar="buscar" :dataUploadEstoque="dataUploadEstoque" />
+
+                <InfomacaoEstoque @buscar="buscar"
+                    :dataUploadEstoque="dataUploadEstoque" />
+
                 <div v-if="associado != ''">
+
                     <DetalheAssociado :associado="associado"
-                        :totalValorPresente="totalValorPresente" />
-                    <Tabela :registroSeuNumero="registros"
+                        :totalValorPresente="totalValorPresente"
+                        :totalValorRefinanciamento="totalValorRefinanciamento"
+                        :totalRegistros="totalRegistros"
+                        :totalSelecionados="totalSelecionados" />
+
+                    <Tabela v-model:selecionados="selecionados"
+                        :registroSeuNumero="registros"
                         :totalRegistros="totalRegistros" />
+
                 </div>
             </CardBody>
         </Card>
