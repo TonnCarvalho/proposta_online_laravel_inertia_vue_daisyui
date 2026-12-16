@@ -95,7 +95,7 @@ function alternarTodos(event: Event) {
 
                 <td>
                     <div class="badge badge-outline badge-sm"
-                        :class="registro.situacao == 'A VENCER' ? 'badge-success' : 'badge-error'">
+                        :class="registro.situacao == 'A VENCER' ? 'badge-primary' : 'badge-error'">
                         {{ registro.situacao == 'A VENCER' ? 'A vencer' : 'Vencido' }}
                     </div>
 
