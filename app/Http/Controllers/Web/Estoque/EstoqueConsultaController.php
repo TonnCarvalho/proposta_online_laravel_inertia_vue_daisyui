@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class EstoqueController extends Controller
+class EstoqueConsultaController extends Controller
 {
 
     public function index(EstoqueQuery $estoqueQuery)
@@ -17,7 +17,7 @@ class EstoqueController extends Controller
         $dataUploadEstoque = $estoqueQuery->dataDoUploadDoEstoque();
         
         return Inertia::render(
-            'estoque/Index',
+            'estoque/Consulta',
             [
                 'dataUploadEstoque' => array_first($dataUploadEstoque),
             ]

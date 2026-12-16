@@ -61,9 +61,21 @@ const menuitems = [
   {
     label: 'Estoque',
     icon: 'Boxes',
-    subMenu: false,
-    route: route('estoque.index'),
-    component: ['estoque/Index']
+    subMenu: true,
+    subMenuItem: [
+      {
+        label: 'Consulta',
+        routeSub: route('estoque.consulta'),
+        component: ['estoque/Consulta']
+      },
+      {
+        label: 'Enviar',
+        routeSub: route('estoque.consulta'),
+        component: ['estoque/Consulta']
+      },
+    ],
+    route: null,
+    component: ['estoque']
   }
 ]
 

@@ -1,15 +1,15 @@
 <?php
 
-use App\Http\Controllers\Web\Estoque\EstoqueController;
+use App\Http\Controllers\Web\Estoque\EstoqueConsultaController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')
     ->prefix('estoque')
     ->group(function () {
 
-        Route::get('/', [EstoqueController::class, 'index'])
-            ->name('estoque.index');
+        Route::get('/consulta', [EstoqueConsultaController::class, 'index'])
+            ->name('estoque.consulta');
 
-        Route::get('/buscar', [EstoqueController::class, 'buscarPorSeuNumero'])
+        Route::get('/buscar', [EstoqueConsultaController::class, 'buscarPorSeuNumero'])
             ->name('estoque.buscarPorSeuNumero');
     });
