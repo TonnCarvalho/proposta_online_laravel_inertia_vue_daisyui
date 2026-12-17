@@ -47,6 +47,10 @@ return [
             'estado_ba' => env('CLICKSIGN_TEMPLATE_ESTADO_BA'),
             'municipios' => env('CLICKSIGN_TEMPLATE_MUNICIPIOS'),
         ],
-    ]
+    ],
+
+    'unrar' => [
+        'path' => env('UNRAR_PATH', 'unrar'),
+    ],
 
 ];

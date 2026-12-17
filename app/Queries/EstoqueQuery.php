@@ -3,7 +3,8 @@
 namespace App\Queries;
 
 use App\Models\Estoque;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class EstoqueQuery
 {
@@ -22,5 +23,34 @@ class EstoqueQuery
             ->select('data_upload')
             ->first()
             ->toArray();
+    }
+
+    /* ---------- Importação ---------- */
+
+    public function criarTabelaNova(): void
+    {
+        $this->removerTabela('estoque_novo');
+        $this->removerTabela('estoque_antigo');
+
+        // Mesmas colunas e índices de "estoque", vazia.
+        DB::statement('CREATE TABLE estoque_novo LIKE estoque');
+    }
+
+    public function inserirNaTabelaNova(array $registros): void
+    {
+        // Um único INSERT para o lote inteiro (1000 linhas).
+        DB::table('estoque_novo')->insert($registros);
+    }
+
+    public function trocarTabelas(): void
+    {
+        // As duas renomeações acontecem juntas: "estoque" nunca deixa de existir.
+        DB::statement('RENAME TABLE estoque TO estoque_antigo, estoque_novo TO estoque');
+        Schema::drop('estoque_antigo');
+    }
+
+    public function removerTabela(string $nomeTabela): void
+    {
+        Schema::dropIfExists($nomeTabela);
     }
 }

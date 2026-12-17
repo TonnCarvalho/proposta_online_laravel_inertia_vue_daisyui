@@ -54,7 +54,7 @@ const totalSelecionados = computed(() => selecionados.value.length)
 
 <template>
     <AppLayout>
-        <PageHeader title="Estoque"
+        <PageHeader title="Consulta estoque"
             subTitle="Consulte o saldo devedor" />
         <Card>
             <CardBody>

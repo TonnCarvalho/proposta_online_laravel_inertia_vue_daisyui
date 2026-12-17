@@ -70,8 +70,8 @@ const menuitems = [
       },
       {
         label: 'Enviar',
-        routeSub: route('estoque.consulta'),
-        component: ['estoque/Consulta']
+        routeSub: route('estoque.enviar'),
+        component: ['estoque/Enviar']
       },
     ],
     route: null,
