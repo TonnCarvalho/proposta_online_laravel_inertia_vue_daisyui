@@ -73,7 +73,6 @@ onUnmounted(pararPolling)
             <CardBody>
                 <CardTitle title="Importar estoque" />
 
-
                 <form class="flex flex-col gap-3"
                     @submit.prevent="enviar">
                     <input type="file"
@@ -121,8 +120,5 @@ onUnmounted(pararPolling)
                 </div>
             </CardBody>
         </Card>
-
-
-
     </AppLayout>
 </template>
