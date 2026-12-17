@@ -6,6 +6,7 @@ import AppLayout from '@/layout/AppLayout.vue'
 import Card from '@/components/card/Card.vue'
 import CardBody from '@/components/card/CardBody.vue'
 import CardTitle from '@/components/card/CardTitle.vue'
+import PageHeader from '@/layout/parts/AppLayout/PageHeader.vue'
 
 const ANDAMENTO_INICIAL = { progresso: 0, total_inseridos: 0, concluido: false, erro: null }
 
@@ -69,6 +70,8 @@ onUnmounted(pararPolling)
 
 <template>
     <AppLayout>
+        <PageHeader title="Importa estoque"
+            sub-title="Importação do arquivo .rar do estoque." />
         <Card>
             <CardBody>
                 <CardTitle title="Importar estoque" />
@@ -87,7 +90,7 @@ onUnmounted(pararPolling)
                         :disabled="!form.arquivo || form.processing">
                         <span v-if="form.processing"
                             class="loading loading-spinner loading-sm" />
-                        Importar
+                        {{ form.processing ? 'Importando' : 'Importa' }}
                     </button>
                 </form>
 
