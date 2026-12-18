@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onUnmounted, ref } from 'vue'
 import { useForm } from '@inertiajs/vue3'
-import { progresso, store } from '@/actions/App/Http/Controllers/Web/Estoque/EnviarController'
+import { progresso, store } from '@/actions/App/Http/Controllers/Web/Estoque/ImportarController'
 import AppLayout from '@/layout/AppLayout.vue'
 import Card from '@/components/card/Card.vue'
 import CardBody from '@/components/card/CardBody.vue'

@@ -10,11 +10,11 @@ use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class EnviarController extends Controller
+class ImportarController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('estoque/Enviar');
+        return Inertia::render('estoque/Importar');
     }
 
     public function store(

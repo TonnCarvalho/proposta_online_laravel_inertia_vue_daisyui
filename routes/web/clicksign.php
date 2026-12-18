@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Web\ClickSign\ClickSignEnviadasController;
-use App\Http\Controllers\Web\ClickSign\ClickSignEnviarController;
+use App\Http\Controllers\Web\ClickSign\ClickSignImportarController;
 use App\Http\Controllers\Web\ClickSign\ClickSignIndexController;
 use App\Http\Controllers\Webhook\ClickSignWebhookController;
 use Illuminate\Support\Facades\Route;
@@ -13,10 +13,10 @@ Route::middleware('auth')
         Route::get('/', [ClickSignIndexController::class, 'index'])
             ->name('clicksign.index');
 
-        Route::get('/enviar', [ClickSignEnviarController::class, 'enviarView'])
+        Route::get('/enviar', [ClickSignImportarController::class, 'enviarView'])
             ->name('clicksign.enviar');
 
-        Route::post('/enviar', [ClickSignEnviarController::class, 'processarEnvelope'])
+        Route::post('/enviar', [ClickSignImportarController::class, 'processarEnvelope'])
             ->name('clicksign.enviar.proposta');
 
         Route::get('/enviadas', [ClickSignEnviadasController::class, 'enviadas'])

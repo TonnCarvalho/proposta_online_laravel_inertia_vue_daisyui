@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Web\Estoque\EnviarController;
+use App\Http\Controllers\Web\Estoque\ImportarController;
 use App\Http\Controllers\Web\Estoque\EstoqueConsultaController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,9 +14,9 @@ Route::middleware('auth')
         Route::get('/buscar', [EstoqueConsultaController::class, 'buscarPorSeuNumero'])
             ->name('estoque.buscarPorSeuNumero');
 
-        Route::get('/enviar', [EnviarController::class, 'index'])->name('estoque.enviar');
+        Route::get('/importar', [ImportarController::class, 'index'])->name('estoque.importar');
 
-        Route::post('/enviar', [EnviarController::class, 'store'])->name('estoque.enviar.store');
-        
-        Route::get('/enviar/progresso', [EnviarController::class, 'progresso'])->name('estoque.enviar.progresso');
+        Route::post('/importar', [ImportarController::class, 'store'])->name('estoque.importa.store');
+
+        Route::get('/importar/progresso', [ImportarController::class, 'progresso'])->name('estoque.importar.progresso');
     });

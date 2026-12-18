@@ -69,9 +69,9 @@ const menuitems = [
         component: ['estoque/Consulta']
       },
       {
-        label: 'Enviar',
-        routeSub: route('estoque.enviar'),
-        component: ['estoque/Enviar']
+        label: 'Importa',
+        routeSub: route('estoque.importar'),
+        component: ['estoque/Importar']
       },
     ],
     route: null,

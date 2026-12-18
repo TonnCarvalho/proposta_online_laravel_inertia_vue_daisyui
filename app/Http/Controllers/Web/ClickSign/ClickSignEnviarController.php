@@ -11,7 +11,7 @@ use Inertia\Inertia;
 /**
  * Recebe a requisição, valida e autoriza, chama o service e devolve a resposta
  */
-class ClickSignEnviarController extends Controller
+class ClickSignImportarController extends Controller
 {
     public function enviarView(
         ClickSignQuery $clickSignQuery
