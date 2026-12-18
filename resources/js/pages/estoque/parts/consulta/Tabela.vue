@@ -13,7 +13,14 @@ const props = defineProps({
         type: Number,
         default: 0
     },
+    baixando: Boolean,
+    erro: {
+        type: String,
+        default: ''
+    },
 })
+
+const emit = defineEmits(['baixar'])
 
 const selecionados = defineModel<number[]>('selecionados', { default: () => [] })
 
@@ -42,12 +49,16 @@ function alternarTodos(event: Event) {
         </div>
 
         <div class="my-3">
-            <button class="btn btn-sm btn-soft btn-primary mr-3">
-                Salvar histórico
+            <button class="btn btn-sm btn-soft"
+                :disabled="!selecionados.length || baixando"
+                @click="emit('baixar')">
+                <span v-if="baixando"
+                    class="loading loading-spinner loading-xs" />
+                {{ baixando ? 'Gerando' : 'Baixar histórico' }}
             </button>
-            <button class="btn btn-sm btn-soft">
-                Baixar histórico
-            </button>
+
+            <p v-if="erro"
+                class="text-error text-sm mt-2">{{ erro }}</p>
         </div>
     </div>
 
