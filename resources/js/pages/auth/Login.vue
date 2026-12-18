@@ -8,13 +8,13 @@ const props = defineProps({
 const errors = usePage().props.errors;
 
 const form = useForm({
-    cod_corretor: '',
+    email: '',
     password: '',
     remember: '',
 })
 const submit = () => {
     form.post(route('auth.store'), {
-        onFinish: () => form.reset('password')
+        onFinish: () => form.reset()
     })
 }
 </script>
@@ -35,12 +35,12 @@ const submit = () => {
                     <form class="space-y-4 md:space-y-6"
                         @submit.prevent="submit">
 
-                        <Input label="Código"
-                            name="cod_corretor"
-                            placeholder="1000"
-                            v-model="form.cod_corretor"
+                        <Input label="Email"
+                            name="email"
+                            placeholder="email@email.com.br"
+                            v-model="form.email"
                             :icon="['far', 'user']"
-                            :error="errors.cod_corretor" />
+                            :error="errors.email" />
 
                         <Input label="Senha"
                             name="password"

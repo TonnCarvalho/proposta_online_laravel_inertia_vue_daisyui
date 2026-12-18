@@ -11,13 +11,13 @@ class AuthenticationService
 /**
  * Verifica se a senha está em MD5 para atualizar para Hash.
  * Realiza o login.
- * @param string $cod_corretor
+ * @param string $email
  * @param string $password
  * @return bool
  */
-    public function authenticate(string $cod_corretor, string $password): bool
+    public function authenticate(string $email, string $password): bool
     {
-        $user = Usuario::where('cod_corretor', $cod_corretor)->first();
+        $user = Usuario::where('email', $email)->first();
 
         if (! $user) {
             return false;

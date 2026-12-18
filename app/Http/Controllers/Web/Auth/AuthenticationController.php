@@ -19,12 +19,12 @@ class AuthenticationController extends Controller
     public function store(Request $request, AuthenticationService $authenticationService)
     {
         $credentials = $request->validate([
-            'cod_corretor' => ['required', 'integer'],
+            'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
         $authenticated = $authenticationService->authenticate(
-            $credentials['cod_corretor'], $credentials['password']);
+            $credentials['email'], $credentials['password']);
 
         if (! $authenticated) {
             throw ValidationException::withMessages([
